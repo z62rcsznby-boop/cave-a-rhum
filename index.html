@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ma cave à rhums</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#eef2ec;--c:#fff;--t:#17281f;--m:#5c6b62;--a:#1f6b45;--r:#a4461c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a15;--c:#19271f;--t:#e8efe9;--m:#9db0a4;--a:#6fc795;--r:#f0a068;color-scheme:dark}}
+body{margin:0 auto;max-width:34rem;padding:calc(env(safe-area-inset-top) + 12px) 14px 40px;background:var(--bg);color:var(--t);font:16px/1.45 system-ui}
+h1,h2,h3{font-family:Georgia,serif;margin:.6em 0 .3em}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--m);border-radius:8px;padding:9px;box-sizing:border-box}
+input:not([type=range]),select,textarea{width:100%;margin:4px 0}input[type=range]{width:100%;accent-color:var(--a)}
+button{cursor:pointer;margin:3px 3px 3px 0}.on{background:var(--a);color:var(--bg)}
+.l{display:flex;gap:10px;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #8885;cursor:pointer}
+small{color:var(--m)}b.n{color:var(--r);white-space:nowrap}svg{width:100%;max-width:320px;display:block;margin:auto;fill:var(--t);font-size:11px}
+</style><body><nav id="nav"></nav><main id="v"></main><script>
+const AX=['Canne','Fruité','Floral','Végétal','Épices','Boisé','Vanille','Fumé'];
+const F={'A1710':['Martinique, Le François','Micro-distillerie de l’Habitation du Simon, rhums agricoles en petites séries.'],
+'Clément':['Martinique, Le François','Maison historique de l’Habitation Clément, connue pour ses blancs et ses rhums vieux.'],
+'Neisson':['Martinique, Le Carbet','Distillerie familiale indépendante, réputée pour ses agricoles de caractère.'],
+'La Favorite':['Martinique','Distillerie familiale artisanale (famille Dormoy).'],
+'J Bally':['Martinique','Marque née au Carbet, connue pour ses rhums vieux millésimés ; production aujourd’hui à Saint James.'],
+'Le Galion':['Martinique, La Trinité','Dernière sucrerie de l’île, associée au rhum de mélasse.'],
+'SBS':['Danemark (embouteilleur)','Single Barrel Selection : embouteilleur indépendant qui sélectionne des fûts de diverses distilleries.'],
+'Longueteau':['Guadeloupe, Capesterre-Belle-Eau','Distillerie familiale du Marquisat de Sainte-Marie, travail parcellaire de la canne.'],
+'Montebello':['Guadeloupe, Petit-Bourg','Distillerie familiale Carrère.'],
+'Reimonenq':['Guadeloupe, Sainte-Rose','Distillerie familiale, associée au musée du Rhum.'],
+'Papa Rouyo':['Guadeloupe, Goyave','Jeune distillerie artisanale.'],
+'Père Labat':['Marie-Galante','Distillerie Poisson, petite maison de rhum agricole.'],
+'Hampden':['Jamaïque, Trelawny','Domaine fondé au XVIIIe siècle, célèbre pour ses rhums « high ester » de mélasse.'],
+'Providence':['Haïti','Distillerie haïtienne récente travaillant canne et sirop.'],
+'Clairin':['Haïti','Eau-de-vie de canne traditionnelle haïtienne ; plusieurs producteurs, diffusés notamment par Velier.'],
+'Renegade':['Grenade','Distillerie axée sur le terroir, parcelle par parcelle.'],
+'Mahavel':['Réunion, face à l’Entre-Deux','Jeune distillerie de la famille Rivière sur un ancien domaine sucrier ; pur jus de canne R570.']};
+const K='cave';let D=[],N={},tab='cave',q='',tri='nom';
+try{const s=JSON.parse(localStorage.getItem(K));if(s){D=s.rhums;N=s.fiches||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({rhums:D,fiches:N}))}catch(e){v.insertAdjacentHTML('afterbegin','<p><b class=n>Enregistrement impossible : exportez vos données.</b></p>')}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const maison=r=>r.nom.includes('Galion')?[r.marque,'Le Galion']:[r.marque];
+function radar(a){const P=(i,k)=>{const g=i*Math.PI/4-Math.PI/2;return[160+k*Math.cos(g),130+k*Math.sin(g)]},poly=f=>AX.map((_,i)=>P(i,f(i))).join(' ');
+return `<svg viewBox="0 0 320 260">${[30,60,90].map(k=>`<polygon points="${poly(()=>k)}" fill="none" stroke="#8886"/>`).join('')}<polygon points="${poly(i=>(a[i]||0)*18)}" style="fill:var(--a);fill-opacity:.4;stroke:var(--a)"/>${AX.map((x,i)=>{const[X,Y]=P(i,112);return`<text x="${X}" y="${Y+4}" text-anchor="middle">${x}</text>`}).join('')}</svg>`}
+function go(t){tab=t;scrollTo(0,0);nav.innerHTML=[['cave','Ma cave'],['maisons','Maisons'],['data','Sauvegarde']].map(([k,l])=>`<button class="${k==t?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+if(t=='cave'){v.innerHTML=`<h1>Ma cave</h1><input placeholder="Chercher un nom, une marque, une île" value="${esc(q)}" oninput="q=this.value;list()"><select onchange="tri=this.value;list()">${[['nom','Trier par marque'],['note','Trier par ma note'],['prix','Trier par prix d’achat']].map(([k,l])=>`<option value=${k} ${k==tri?'selected':''}>${l}</option>`).join('')}</select><div id="L"></div>`;list()}
+if(t=='maisons'){v.innerHTML='<h1>Distilleries et embouteilleurs</h1>'+[...new Set(D.flatMap(maison))].sort().map(m=>`<div class=l onclick="fiche(this.dataset.m)" data-m="${esc(m)}"><span>${esc(m)}<br><small>${esc(F[m]?.[0]||'Fiche à compléter')}</small></span><span>${D.filter(r=>maison(r).includes(m)).length}</span></div>`).join('')}
+if(t=='data')v.innerHTML=`<h1>Sauvegarde</h1><p>Importez <b>mes-rhums.json</b> la première fois. Exportez ensuite après vos dégustations : l’export contient vos notes.</p><label>Importer un fichier<input type=file accept=".json" onchange="imp(this.files[0])"></label><button onclick="exp()">Exporter mes données</button>`}
+function list(){const r=D.filter(r=>(r.marque+r.nom+r.prov+r.type).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>tri=='nom'?a.marque.localeCompare(b.marque):tri=='note'?(b.note??-1)-(a.note??-1):(b.achat||0)-(a.achat||0));
+L.innerHTML=(D.length?`<small>${r.length} bouteille(s), ${Math.round(r.reduce((s,x)=>s+(x.achat||0),0))} € à l’achat</small>`:'<p>Cave vide : ouvrez Sauvegarde et importez mes-rhums.json.</p>')+r.map(x=>`<div class=l onclick="rhum(${x.id})"><span><b>${esc(x.marque)}</b> ${esc(x.nom)}<br><small>${esc(x.prov)}, ${esc(x.type)}, ${esc(x.age)}</small></span><b class=n>${x.note!=null?x.note+'/10':''}</b></div>`).join('')+'<button onclick="add()">Ajouter un rhum</button>'}
+function add(){const id=Math.max(0,...D.map(x=>x.id))+1;D.push({id,marque:'',nom:'',prov:'',type:'',age:''});rhum(id)}
+function rhum(id){const r=D.find(x=>x.id==id);r.ar=r.ar||AX.map(()=>0);scrollTo(0,0);
+const f=(k,l)=>`<label><small>${l}</small><input value="${esc(r[k])}" data-k="${k}"></label>`;
+v.innerHTML=`<h2>${esc(r.marque||'Nouveau')} ${esc(r.nom)}</h2><label><small>Ma note sur 10</small><input type=number min=0 max=10 step=0.5 inputmode=decimal data-k=note value="${r.note??''}"></label><div id=R>${radar(r.ar)}</div>${AX.map((a,i)=>`<label><small>${a}</small><input type=range min=0 max=5 value=${r.ar[i]} data-a=${i}></label>`).join('')}${['nez','bouche','finale'].map(k=>`<label><small>${k[0].toUpperCase()+k.slice(1)}</small><textarea data-k=${k}>${esc(r[k])}</textarea></label>`).join('')}<h3>La bouteille</h3>${f('marque','Marque')+f('nom','Nom')+f('type','Type')+f('age','Âge')+f('prov','Provenance')+f('mill','Millésime')+f('achat','Prix d’achat (€)')+f('valeur','Valeur marchande (€)')+f('cadeau','Cadeau')+f('ouvert','Date d’ouverture')}`;
+v.oninput=e=>{const t=e.target,k=t.dataset.k;if(t.dataset.a){r.ar[t.dataset.a]=+t.value;R.innerHTML=radar(r.ar)}else if(k){r[k]=['note','achat','valeur'].includes(k)?(t.value===''?null:parseFloat(t.value.replace(',','.'))):t.value}else return;save()}}
+function fiche(m){v.oninput=null;v.innerHTML=`<h2>${esc(m)}</h2><p><small>${esc(F[m]?.[0])}</small></p><p>${esc(F[m]?.[1]||'Pas encore d’information vérifiée.')}</p><label><small>Mes notes sur cette maison</small><textarea rows=5>${esc(N[m])}</textarea></label><h3>Dans ma cave</h3>${D.filter(r=>maison(r).includes(m)).map(r=>`<div class=l onclick="rhum(${r.id})">${esc(r.nom)}</div>`).join('')}`;v.querySelector('textarea').oninput=e=>{N[m]=e.target.value;save()}}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({rhums:D,fiches:N})],{type:'application/json'}));a.download='mes-rhums.json';a.click()}
+async function imp(f){try{const s=JSON.parse(await f.text());if(!Array.isArray(s.rhums))throw 0;if(D.length&&!confirm('Remplacer la cave actuelle ?'))return;D=s.rhums.map(r=>({...r,id:+r.id}));N=s.fiches||{};save();go('cave')}catch(e){alert('Ce fichier n’est pas une sauvegarde valide.')}}
+go('cave');if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
+</script></body></html>
